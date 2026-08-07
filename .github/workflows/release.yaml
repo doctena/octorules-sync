@@ -21,6 +21,9 @@ jobs:
       contents: write
     steps:
       - name: Checkout Code
+        # Deliberately KEEPS the persisted credential: the major-tag step
+        # below does `git push -f origin v<major>`, which needs it. Do not
+        # add persist-credentials: false here in a security sweep.
         uses: actions/checkout@v7
 
       - name: Validate tag format
