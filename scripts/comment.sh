@@ -89,8 +89,18 @@ _body+="
 
 "
 
+# run.sh creates the plan file before invoking octorules, so an empty file is
+# ambiguous: either octorules found nothing to change, or it never got far
+# enough to write a plan. Only the exit code separates the two. octorules
+# returns 0 for "no changes" and 2 for "changes detected"; any other code means
+# it failed, and reporting that as "no changes" would describe a crash as a
+# healthy no-op.
 if [ -s "${_planfile}" ]; then
   _body+="$(cat "${_planfile}")"
+elif [[ "${PLAN_EXIT_CODE:-}" =~ ^[0-9]+$ ]] &&
+  [ "${PLAN_EXIT_CODE}" != "0" ] &&
+  [ "${PLAN_EXIT_CODE}" != "2" ]; then
+  _body+="_octorules exited ${PLAN_EXIT_CODE} without producing a plan. See the workflow log._"
 elif [ -f "${_planfile}" ]; then
   _body+="_No changes detected._"
 else

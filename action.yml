@@ -164,6 +164,7 @@ runs:
         GITHUB_REPOSITORY: ${{ github.repository }}
         LINT_EXIT_CODE: ${{ steps.lint.outputs.lint_exit_code }}
         AUDIT_EXIT_CODE: ${{ steps.audit.outputs.audit_exit_code }}
+        PLAN_EXIT_CODE: ${{ steps.run.outputs.exit_code }}
       run: ${GITHUB_ACTION_PATH}/scripts/comment.sh
       shell: bash
       working-directory: ${{ github.workspace }}

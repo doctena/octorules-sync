@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.8.7] - 2026-09-09
+
+### Fixed
+- A failed plan no longer renders as `_No changes detected._` in the PR
+  comment. The plan file is created before octorules runs, so a crash left it
+  empty and indistinguishable from a clean plan; the comment now reports the
+  exit code instead.
+
 ## [1.8.6] - 2026-07-03
 
 ### Changed

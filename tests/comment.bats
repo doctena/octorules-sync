@@ -221,6 +221,38 @@ teardown() {
   [[ "${gh_calls}" == *"No plan output"* ]]
 }
 
+@test "crashed plan: comment reports the failure, not 'no changes'" {
+  # run.sh touches the plan file before running octorules, so a crash leaves it
+  # present and empty. Without the exit code that is indistinguishable from a
+  # clean plan, and the comment used to call a crash a no-op.
+  truncate -s 0 "${GITHUB_WORKSPACE}/octorules-sync.plan"
+  export PLAN_EXIT_CODE="1"
+  run bash "${SCRIPT_DIR}/comment.sh"
+  [ "${status}" -eq 0 ]
+  gh_calls="$(cat "${GH_CALLS_FILE}")"
+  [[ "${gh_calls}" == *"exited 1 without producing a plan"* ]]
+  [[ "${gh_calls}" != *"No changes detected"* ]]
+}
+
+@test "empty plan file with exit 0: still reports no changes" {
+  truncate -s 0 "${GITHUB_WORKSPACE}/octorules-sync.plan"
+  export PLAN_EXIT_CODE="0"
+  run bash "${SCRIPT_DIR}/comment.sh"
+  [ "${status}" -eq 0 ]
+  gh_calls="$(cat "${GH_CALLS_FILE}")"
+  [[ "${gh_calls}" == *"No changes detected"* ]]
+}
+
+@test "non-numeric PLAN_EXIT_CODE is ignored rather than interpolated" {
+  truncate -s 0 "${GITHUB_WORKSPACE}/octorules-sync.plan"
+  export PLAN_EXIT_CODE="1; echo pwned"
+  run bash "${SCRIPT_DIR}/comment.sh"
+  [ "${status}" -eq 0 ]
+  gh_calls="$(cat "${GH_CALLS_FILE}")"
+  [[ "${gh_calls}" != *"pwned"* ]]
+  [[ "${gh_calls}" == *"No changes detected"* ]]
+}
+
 # ---------- Retry behavior ----------
 
 @test "comment lookup retries on transient gh api failure" {
