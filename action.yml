@@ -1,7 +1,7 @@
 # action.yml
 # https://help.github.com/en/actions/building-actions/metadata-syntax-for-github-actions
 name: 'octorules-sync'
-description: 'Run doctena-org/octorules to deploy your WAF rules config.'
+description: 'Run doctena/octorules to deploy your WAF rules config.'
 inputs:
   config_path:
     description: 'Path, relative to your repository root, of the config file

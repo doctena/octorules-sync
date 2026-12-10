@@ -1,8 +1,8 @@
 # octorules-sync
 
-This action runs `octorules` from [doctena-org/octorules](https://github.com/doctena-org/octorules) to deploy your WAF rules config.
+This action runs `octorules` from [doctena/octorules](https://github.com/doctena/octorules) to deploy your WAF rules config.
 
-octorules allows you to manage WAF and security rules (redirects, rewrites, headers, cache, WAF, rate limiting, and more) as YAML files and publish changes via your provider's API. Supported providers: [Cloudflare](https://github.com/doctena-org/octorules-cloudflare), [AWS WAF](https://github.com/doctena-org/octorules-aws), [Google Cloud Armor](https://github.com/doctena-org/octorules-google), [Azure WAF](https://github.com/doctena-org/octorules-azure), [Bunny.net](https://github.com/doctena-org/octorules-bunny).
+octorules allows you to manage WAF and security rules (redirects, rewrites, headers, cache, WAF, rate limiting, and more) as YAML files and publish changes via your provider's API. Supported providers: [Cloudflare](https://github.com/doctena/octorules-cloudflare), [AWS WAF](https://github.com/doctena/octorules-aws), [Google Cloud Armor](https://github.com/doctena/octorules-google), [Azure WAF](https://github.com/doctena/octorules-azure), [Bunny.net](https://github.com/doctena/octorules-bunny).
 
 When you manage your octorules configuration in a GitHub repository, this [GitHub Action](https://help.github.com/actions/getting-started-with-github-actions/about-github-actions) allows you to test and publish your changes automatically using a [workflow](https://help.github.com/actions/configuring-and-managing-workflows) you define.
 
@@ -31,7 +31,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install octorules-cloudflare
-      - uses: doctena-org/octorules-sync@v1
+      - uses: doctena/octorules-sync@v1
         with:
           config_path: config.yaml
           doit: '--doit'
@@ -43,7 +43,7 @@ jobs:
 
 ```yaml
       - run: pip install octorules-aws
-      - uses: doctena-org/octorules-sync@v1
+      - uses: doctena/octorules-sync@v1
         with:
           config_path: config.yaml
           doit: '--doit'
@@ -57,7 +57,7 @@ jobs:
 
 ```yaml
       - run: pip install octorules-google
-      - uses: doctena-org/octorules-sync@v1
+      - uses: doctena/octorules-sync@v1
         with:
           config_path: config.yaml
           doit: '--doit'
@@ -69,7 +69,7 @@ jobs:
 
 ```yaml
       - run: pip install octorules-azure
-      - uses: doctena-org/octorules-sync@v1
+      - uses: doctena/octorules-sync@v1
         with:
           config_path: config.yaml
           doit: '--doit'
@@ -84,7 +84,7 @@ jobs:
 
 ```yaml
       - run: pip install octorules-bunny
-      - uses: doctena-org/octorules-sync@v1
+      - uses: doctena/octorules-sync@v1
         with:
           config_path: config.yaml
           doit: '--doit'
@@ -110,11 +110,11 @@ The secret name and config syntax depend on your provider:
 
 | Provider | Secret example | Config syntax |
 |----------|---------------|---------------|
-| [Cloudflare](https://github.com/doctena-org/octorules-cloudflare) | `CLOUDFLARE_API_TOKEN` | `token: env/CLOUDFLARE_API_TOKEN` |
-| [AWS WAF](https://github.com/doctena-org/octorules-aws) | Standard boto3 credentials (`AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`) or IAM role | No `token` needed — boto3 credential chain |
-| [Google Cloud Armor](https://github.com/doctena-org/octorules-google) | `GOOGLE_APPLICATION_CREDENTIALS` or Workload Identity | No `token` needed — Application Default Credentials |
-| [Azure WAF](https://github.com/doctena-org/octorules-azure) | `AZURE_SUBSCRIPTION_ID`, `AZURE_TENANT_ID`, `AZURE_CLIENT_ID`, `AZURE_CLIENT_SECRET` | No `token` needed — Azure SDK credential chain |
-| [Bunny.net](https://github.com/doctena-org/octorules-bunny) | `BUNNY_API_KEY` | `token: env/BUNNY_API_KEY` |
+| [Cloudflare](https://github.com/doctena/octorules-cloudflare) | `CLOUDFLARE_API_TOKEN` | `token: env/CLOUDFLARE_API_TOKEN` |
+| [AWS WAF](https://github.com/doctena/octorules-aws) | Standard boto3 credentials (`AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`) or IAM role | No `token` needed — boto3 credential chain |
+| [Google Cloud Armor](https://github.com/doctena/octorules-google) | `GOOGLE_APPLICATION_CREDENTIALS` or Workload Identity | No `token` needed — Application Default Credentials |
+| [Azure WAF](https://github.com/doctena/octorules-azure) | `AZURE_SUBSCRIPTION_ID`, `AZURE_TENANT_ID`, `AZURE_CLIENT_ID`, `AZURE_CLIENT_SECRET` | No `token` needed — Azure SDK credential chain |
+| [Bunny.net](https://github.com/doctena/octorules-bunny) | `BUNNY_API_KEY` | `token: env/BUNNY_API_KEY` |
 
 The `env/` prefix in config values resolves environment variables at runtime. See each provider's README for full authentication details.
 
@@ -156,12 +156,12 @@ checksum verification).
 
 Example workflow:
 ```yaml
-- uses: doctena-org/octorules-sync@v1
+- uses: doctena/octorules-sync@v1
   id: plan
   with:
     config_path: config.yaml
 
-- uses: doctena-org/octorules-sync@v1
+- uses: doctena/octorules-sync@v1
   with:
     config_path: config.yaml
     doit: "--doit"
@@ -173,11 +173,11 @@ Example workflow:
 Space separated list of rule phases to sync. Leave empty to sync all phases in the config file. Useful for targeting specific rule types.
 
 Available phases depend on the configured provider. See each provider's README for the full list:
-[Cloudflare](https://github.com/doctena-org/octorules-cloudflare) (23 phases) |
-[AWS WAF](https://github.com/doctena-org/octorules-aws) (4 phases) |
-[Google Cloud Armor](https://github.com/doctena-org/octorules-google) (4 phases) |
-[Azure WAF](https://github.com/doctena-org/octorules-azure) (3 phases) |
-[Bunny.net](https://github.com/doctena-org/octorules-bunny) (4 phases)
+[Cloudflare](https://github.com/doctena/octorules-cloudflare) (23 phases) |
+[AWS WAF](https://github.com/doctena/octorules-aws) (4 phases) |
+[Google Cloud Armor](https://github.com/doctena/octorules-google) (4 phases) |
+[Azure WAF](https://github.com/doctena/octorules-azure) (3 phases) |
+[Bunny.net](https://github.com/doctena/octorules-bunny) (4 phases)
 
 Default `""` (empty string, all phases).
 
@@ -339,7 +339,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r requirements.txt
-      - uses: doctena-org/octorules-sync@v1
+      - uses: doctena/octorules-sync@v1
         with:
           config_path: config.yaml
           lint: 'Yes'
@@ -380,7 +380,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r requirements.txt
-      - uses: doctena-org/octorules-sync@v1
+      - uses: doctena/octorules-sync@v1
         id: octorules
         with:
           config_path: config.yaml
@@ -401,7 +401,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r requirements.txt
-      - uses: doctena-org/octorules-sync@v1
+      - uses: doctena/octorules-sync@v1
         with:
           config_path: config.yaml
           doit: '--doit'
@@ -414,7 +414,7 @@ jobs:
 To sync only specific rule phases, use the `phases` input:
 
 ```yaml
-- uses: doctena-org/octorules-sync@v1
+- uses: doctena/octorules-sync@v1
   with:
     config_path: config.yaml
     doit: '--doit'
@@ -441,7 +441,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r requirements.txt
-      - uses: doctena-org/octorules-sync@v1
+      - uses: doctena/octorules-sync@v1
         id: plan
         with:
           config_path: config.yaml
@@ -458,7 +458,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r requirements.txt
-      - uses: doctena-org/octorules-sync@v1
+      - uses: doctena/octorules-sync@v1
         with:
           config_path: config.yaml
           doit: '--doit'
